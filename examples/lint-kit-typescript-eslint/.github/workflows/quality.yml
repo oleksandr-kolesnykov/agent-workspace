@@ -1,0 +1,58 @@
+name: Quality checks
+
+# The pre-push gate again, for hooks skipped locally.
+#
+# A draft pull request skips the job: an agent pushes once per ticket, so the
+# checks run when the pull request is marked ready for review, and on each push
+# after that.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    # Placeholder: set your base branch.
+    branches: [main]
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, typecheck, unit tests, suppressions
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with history for the base comparison
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Before verify: a stale entry fails ESLint there with a less useful message.
+      - name: Prune suppressions
+        run: |
+          pnpm lint:check --prune-suppressions
+          git diff --exit-code eslint-suppressions.json
+
+      - name: Suppressions did not grow
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: pnpm suppressions:check "$BASE_SHA"
+
+      - name: Lint, typecheck and lint kit tests
+        run: pnpm verify
+
+      - name: Unit tests
+        run: pnpm test:unit

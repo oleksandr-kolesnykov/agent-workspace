@@ -1,0 +1,42 @@
+version: 2
+updates:
+  # One pull request per ecosystem per week, with every available update in it.
+  # Releases younger than 7 days are skipped, so a version gets time to be
+  # pulled if it was broken or malicious.
+  - package-ecosystem: npm
+    directory: /
+    # Placeholder: set your base branch.
+    target-branch: main
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    # Major versions are upgraded by hand, one per pull request: grouped major
+    # bumps tend to break lint and typecheck at once.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      npm-dependencies:
+        patterns:
+          - '*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    # Placeholder: set your base branch.
+    target-branch: main
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      github-actions:
+        patterns:
+          - '*'

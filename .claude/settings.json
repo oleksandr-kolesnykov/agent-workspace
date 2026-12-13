@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": [
+      "Bash(git rm:*)",
+      "Bash(scripts/*.test.sh)",
+      "Bash(./scripts/*.test.sh)",
+      "Bash(bash scripts/*.test.sh)",
+      "Bash(scripts/mark-stage.sh:*)",
+      "Bash(./scripts/mark-stage.sh:*)",
+      "Bash(bash scripts/mark-stage.sh:*)",
+      "Bash(scripts/setup.sh)",
+      "Bash(./scripts/setup.sh)",
+      "Bash(bash scripts/setup.sh)",
+      "Bash(scripts/config.sh:*)",
+      "Bash(./scripts/config.sh:*)",
+      "Bash(bash scripts/config.sh:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git fetch:*)",
+      "Bash(git pull:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git rebase:*)",
+      "Bash(git worktree:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr edit:*)",
+      "Bash(ls:*)",
+      "Skill(git-workflow)"
+    ],
+    "deny": [
+      "mcp__1password__*",
+      "mcp__onepassword__*",
+      "mcp__bitwarden__*",
+      "mcp__lastpass__*",
+      "mcp__dashlane__*",
+      "mcp__keeper__*",
+      "mcp__proton-pass__*",
+      "mcp__passwords__*",
+      "mcp__apple-passwords__*",
+      "mcp__keychain__*",
+      "Bash(security find-*)",
+      "Bash(security dump-keychain*)",
+      "Bash(osascript *Passwords*)",
+      "Bash(open -a Passwords*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/post-edit.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-gate.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

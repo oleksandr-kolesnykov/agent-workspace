@@ -1,0 +1,13 @@
+{
+  "protectedBranches": ["main", "master", "staging"],
+  "repos": [
+    {
+      "name": "backend",
+      "url": "https://github.com/your-org/backend.git"
+    },
+    {
+      "name": "frontend",
+      "url": "https://github.com/your-org/frontend.git"
+    }
+  ]
+}

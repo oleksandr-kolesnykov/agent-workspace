@@ -1,0 +1,2 @@
+# Staged files only, so a commit stays fast. The frozen list applies here too.
+pnpm exec lint-staged

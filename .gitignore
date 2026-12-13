@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+*.log
+__pycache__/
+
+# Component repos are plain clones made by scripts/setup.sh from workspace.json, never tracked here.
+# Not gitignored so search tools pick them up (nested .git dirs make them opaque to git).
+# The workspace root will show repos/ as untracked but git won't recurse into them.
+#
+# .scratch/ is intentionally untracked AND not gitignored (ignoring it would hide it
+# from search). It shows as untracked noise in git status: never `git add` it
+# (no `git add -A` / `git add .`).
+
+# Component worktrees per slug. Inside the workspace, because path-scoped rules and
+# the deny rules in .claude/settings.json do not reach a path outside it.
+/worktrees/
+
+# Local env
+.env
+.env.local
+
+# Claude Code config is tracked and canonical; only personal settings stay local.
+.claude/settings.local.json

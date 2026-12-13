@@ -1,0 +1,4 @@
+# The full check before anything leaves the machine. CI repeats it for a push
+# that skipped this hook.
+pnpm verify
+pnpm test:unit

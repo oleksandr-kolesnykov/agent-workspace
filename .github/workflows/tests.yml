@@ -1,0 +1,29 @@
+name: Tests
+
+# Runs every script and hook test file on Ubuntu. Draft pull requests run too:
+# the tests take seconds, and a Ralph pull request stays a draft for most of
+# the build. A push runs them only on the default branch, so a push to a pull
+# request's branch does not run them twice.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Script and hook tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run every test file
+        run: bash scripts/test.sh
