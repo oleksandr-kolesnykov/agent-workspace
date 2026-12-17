@@ -9,7 +9,7 @@ When a product is split across repos (say an API, a web app and a mobile app), a
 3. **Coding standards that are enforced, not suggested.** A standard that a tool can check becomes a lint rule or a git hook, so breaking it fails the commit. Standards that need judgment go to a second agent, which reviews and fixes each ticket after the first agent has built it.
 4. **Several features built at the same time.** Batch Ralph runs one Ralph per feature, each in its own copy of the code (a git worktree). Related features finish together, and you test them as one release.
 
-Why each piece exists, and what it changed on a production SaaS, is in the article: _link to follow_.
+Why each piece exists, and what it changed on a production SaaS, is in [the article](https://medium.com/@oleks.kolesnykov/one-year-of-agentic-coding-a-production-saas-four-changes-that-mattered-034df529b64a).
 
 ## Setup
 
